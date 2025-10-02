@@ -1,0 +1,297 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+
+@layer base {
+  :root {
+    /* Base Colors - Dark Theme (site-wide black background, white text) */
+    --background: 0 0% 0%; /* black */
+    --foreground: 0 0% 100%; /* white */
+    --surface-muted: 0 0% 6%;
+
+    /* Content Areas */
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 100%;
+
+    /* Primary - Accent (keeps high contrast) */
+    --primary: 220 95% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - Subtle Gray */
+    --secondary: 0 0% 40%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Muted - Dark Gray */
+    --muted: 0 0% 20%;
+    --muted-foreground: 0 0% 70%;
+
+    /* Accent */
+    --accent: 220 14% 18%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 10%;
+    --ring: 220 14% 50%;
+
+    /* Spacing & Effects */
+    --radius: 0.25rem;
+    
+    /* Typography Scale */
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+    --font-size-2xl: 1.5rem;
+    --font-size-3xl: 1.875rem;
+    --font-size-4xl: 2.25rem;
+    
+    /* Transitions */
+    --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 0 0% 6%;
+
+    --sidebar-foreground: 0 0% 100%;
+
+    --sidebar-primary: 220 95% 55%;
+
+    --sidebar-primary-foreground: 0 0% 100%;
+
+    --sidebar-accent: 220 14% 18%;
+
+    --sidebar-accent-foreground: 0 0% 100%;
+
+    --sidebar-border: 0 0% 12%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* ensure dark class matches site-wide dark variables */
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+    --surface: 0 0% 8%;
+    --surface-muted: 0 0% 6%;
+
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 220 95% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 40%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 20%;
+    --muted-foreground: 0 0% 70%;
+
+    --accent: 220 14% 18%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 10%;
+    --ring: 220 14% 50%;
+    --sidebar-background: 0 0% 6%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 220 95% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 14% 18%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 0 0% 12%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  /* Typography Classes */
+  .font-display {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-weight: 300;
+    letter-spacing: -0.025em;
+  }
+
+  /* Playfair Display for large headings and elegant serif feel */
+  .font-playfair {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
+  /* Futura (or close fallbacks) for crisp geometric sans headings */
+  .font-futura {
+    /* Futura is a commercial font; use system fallback if unavailable */
+    font-family: Futura, 'Futura PT', 'Trebuchet MS', Arial, sans-serif;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', 'Menlo', 'Monaco', 'Courier New', monospace;
+  }
+
+  /* Navigation Link Animations */
+  .nav-link {
+    @apply relative inline-block transition-colors duration-300;
+  }
+
+  .nav-link::after {
+    @apply absolute bottom-0 left-0 w-0 h-px bg-current transition-all duration-300;
+    content: '';
+  }
+
+  .nav-link:hover::after,
+  .nav-link.active::after {
+    @apply w-full;
+  }
+
+  /* Project Link Animations */
+  .project-link {
+    @apply relative inline-block transition-colors duration-300 hover:text-primary;
+  }
+
+  .project-link::before {
+    @apply absolute -left-4 top-1/2 w-2 h-px bg-current opacity-0 transition-all duration-300;
+    content: '';
+    transform: translateY(-50%);
+  }
+
+  .project-link:hover::before {
+    @apply opacity-100;
+  }
+
+  /* Fade In Animation */
+  .fade-in {
+    animation: fadeIn 0.6s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Loading Screen Animations */
+  .intro-text {
+    animation: slideInUp 1.2s ease-out;
+  }
+
+  .intro-fade-out {
+    /* Fade out instead of sliding left */
+    animation: fadeOut 0.8s ease-in-out forwards;
+  }
+
+  @keyframes slideInUp {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideOutLeft {
+    from {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    to {
+      opacity: 0;
+      transform: translateX(-100vw);
+    }
+  }
+
+  @keyframes fadeOut {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+
+  /* Portfolio entrance animation */
+  /* Portfolio entrance animation - fade in */
+  .portfolio-enter {
+    animation: fadeInPage 0.8s ease-out;
+  }
+
+  @keyframes fadeInPage {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* Staggered animations for content appearing one by one */
+  .stagger-in {
+    opacity: 0;
+    animation: staggerIn 0.6s ease-out forwards;
+  }
+
+  .stagger-in:nth-child(1) { animation-delay: 0.1s; }
+  .stagger-in:nth-child(2) { animation-delay: 0.2s; }
+  .stagger-in:nth-child(3) { animation-delay: 0.3s; }
+  .stagger-in:nth-child(4) { animation-delay: 0.4s; }
+
+  @keyframes staggerIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Project popup animation */
+  .project-popup {
+    animation: popupIn 0.3s ease-out;
+  }
+
+  @keyframes popupIn {
+    from {
+      opacity: 0;
+      transform: scale(0.9) translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+}
